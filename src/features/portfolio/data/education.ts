@@ -3,9 +3,12 @@ import type { Education } from "@/features/portfolio/types/education"
 export const EDUCATION: Education[] = [
   {
     id: "ecust",
-    school: "ECUST",
+    school: "East China University of Science and Technology",
     degree: "B.Sc.",
     fieldOfStudy: "Artificial Intelligence",
+    period: {
+      start: "2025",
+    },
   },
   {
     id: "cambridge",

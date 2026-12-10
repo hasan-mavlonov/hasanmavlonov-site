@@ -27,6 +27,11 @@ editing the site's content means editing those files, not the components:
 `education.ts`, `projects.tsx`, `awards.tsx`, `certifications.ts`,
 `intellectual-property.ts`, `timeline.ts`.
 
+The home page and `/timeline` live in `src/app/(plain)/`: a single narrow
+column of text styled by `src/styles/plain.css`, with no header, navigation or
+decoration. Keep them that way; the older panel components under
+`src/features/portfolio/components/` are only used by `/insights` and `/blog`.
+
 ## Content system
 
 Blog posts live in `src/features/doc/content/blog/` as MDX files. The category

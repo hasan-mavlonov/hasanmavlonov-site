@@ -1,0 +1,139 @@
+/*
+ * The plain pages: one narrow column of text in the system sans-serif, with
+ * browser-default link colours. Scoped to `.plain` so the Tailwind preflight
+ * reset stays in force everywhere else.
+ */
+.plain {
+  /* The text column is 37.15em; the padding sits outside it. */
+  max-width: 39.15em;
+  margin: 0 auto;
+  padding: 1.6em 1em 3em;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #000;
+}
+
+.dark .plain {
+  color: #fff;
+}
+
+.plain h1 {
+  margin: 0 0 0.7em;
+  font-size: 1.4em;
+  font-weight: bold;
+}
+
+.plain h2 {
+  margin: 1.4em 0 0.35em;
+  font-size: 1em;
+  font-weight: bold;
+}
+
+.plain p {
+  margin: 0.7em 0;
+}
+
+.plain ul {
+  margin: 0.4em 0;
+  padding-left: 2.85em;
+  list-style: disc;
+}
+
+.plain li {
+  margin-bottom: 0.2em;
+}
+
+/* Markdown wraps its output in a paragraph, which a list item reads inline. */
+.plain li p {
+  display: inline;
+  margin: 0;
+}
+
+.plain strong {
+  font-weight: bold;
+}
+
+.plain a {
+  color: #00e;
+  text-decoration: underline;
+}
+
+.plain a:visited {
+  color: #551a8b;
+}
+
+.dark .plain a {
+  color: #8ab4f8;
+}
+
+.dark .plain a:visited {
+  color: #c58af9;
+}
+
+.plain a:focus-visible,
+.plain-theme-toggle:focus-visible {
+  outline: 2px solid #8ab4f8;
+  outline-offset: 2px;
+}
+
+.plain-portrait {
+  float: right;
+  width: 9.3em;
+  height: 9.3em;
+  margin: 0 0 0.5em 1em;
+  object-fit: cover;
+}
+
+.plain-theme-toggle {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+  color: #000;
+  cursor: pointer;
+}
+
+.dark .plain-theme-toggle {
+  color: #fff;
+}
+
+.plain-theme-toggle::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+
+@media (max-width: 600px) {
+  .plain {
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+
+  .plain ul {
+    padding-left: 1.2em;
+  }
+
+  .plain h1 {
+    margin-top: 0.2em;
+  }
+
+  .plain-portrait {
+    width: 6em;
+    height: 6em;
+    margin: 30px 0 0.3em 0.8em;
+  }
+
+  .plain-theme-toggle {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+  }
+}

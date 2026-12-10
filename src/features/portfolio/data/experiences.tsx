@@ -14,12 +14,12 @@ export const EXPERIENCES: Experience[] = [
     positions: [
       {
         id: "defex-cto",
-        title: "CTO",
+        title: "Co-founder & CTO",
         employmentPeriod: {
           start: "03.2026",
         },
         icon: <BotIcon />,
-        description: `Self-teaching assembly robots for manufacturing: a robot attempts an assembly, physically tests the joint and learns from the result.`,
+        description: `Industrial robots for connectors: the robot plugs each connector in, physically tests the connection and learns from the result.`,
         skills: ["Robotics", "Reinforcement learning", "Manufacturing"],
         isExpanded: true,
       },
@@ -31,7 +31,7 @@ export const EXPERIENCES: Experience[] = [
         src: "/affiliations/y-combinator.svg",
         width: 24,
         height: 24,
-        caption: "Y Combinator \u00b7 W27",
+        caption: "Y Combinator (W27)",
       },
     ],
     isCurrentEmployer: true,
@@ -39,12 +39,13 @@ export const EXPERIENCES: Experience[] = [
   {
     id: "mindform-ai",
     companyName: "MindForm AI",
+    companyWebsite: "https://mindform-ai.com",
     // hasan@mindform-ai.com
     emailB64: "aGFzYW5AbWluZGZvcm0tYWkuY29t",
     positions: [
       {
         id: "mindform-ai-cto",
-        title: "CTO & Co-founder",
+        title: "Co-founder & CTO",
         employmentPeriod: {
           start: "01.2026",
         },
@@ -56,8 +57,9 @@ export const EXPERIENCES: Experience[] = [
     ],
     affiliations: [
       {
-        relation: "Backed by",
-        name: "NVIDIA Inception Program member",
+        // Inception is a programme, not an investor, so it is not "backed by".
+        relation: "Member of",
+        name: "NVIDIA Inception Program",
         src: "/affiliations/nvidia-inception.svg",
         width: 500,
         height: 216,

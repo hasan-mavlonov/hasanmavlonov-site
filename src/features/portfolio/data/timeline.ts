@@ -30,7 +30,7 @@ Mentored 250+ developers at Google DevFest '25 and Build With AI '25 in Shanghai
     year: 2026,
     content: `Co-founded MindForm AI in January as CTO, building StableMind: persistent personality and identity infrastructure for AI agents.
 
-Joined Defex Robotics as CTO in March: self-teaching assembly robots for manufacturing.
+Co-founded Defex Robotics in March as CTO, with twin brother Husan Mavlonov as CEO: industrial robots for connectors.
 
 Defex Robotics joined Y Combinator's W27 batch.
 

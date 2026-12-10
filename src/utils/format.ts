@@ -39,3 +39,23 @@ export function formatDuration(seconds: number): string {
 
   return parts.length > 0 ? parts.join(" ") : "0s"
 }
+
+/**
+ * Collapses a period written as "MM.YYYY" or "YYYY" to whole years, the
+ * precision a one-line summary needs: "2025–2026", "2025" when both ends fall
+ * in one year, and "2026–present" when there is no end.
+ */
+export function formatYearRange(period: {
+  start: string
+  end?: string
+}): string {
+  const start = yearOf(period.start)
+  if (!period.end) return `${start}–present`
+
+  const end = yearOf(period.end)
+  return start === end ? start : `${start}–${end}`
+}
+
+function yearOf(date: string): string {
+  return date.slice(-4)
+}

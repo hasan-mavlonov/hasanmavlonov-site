@@ -1,14 +1,11 @@
+import { Fragment } from "react"
 import type { Metadata } from "next"
+import Link from "next/link"
 
 import { getOgImageUrl, PAGE_OG_IMAGES } from "@/config/og-images"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
-import {
-  PageHeading,
-  PageHeadingTagline,
-  PageHeadingTitle,
-} from "@/components/page-heading"
-import { TimescaleIntroScroll } from "@/components/timescale"
-import { Timeline } from "@/features/portfolio/components/timeline"
+import { Markdown } from "@/components/markdown"
+import { TIMELINE_MILESTONES } from "@/features/portfolio/data/timeline"
 
 const { title, description } = PAGE_OG_IMAGES.timeline
 
@@ -37,6 +34,8 @@ export const metadata: Metadata = {
 }
 
 export default function TimelinePage() {
+  const milestones = [...TIMELINE_MILESTONES].sort((a, b) => b.year - a.year)
+
   return (
     <>
       <JsonLdScript
@@ -52,21 +51,23 @@ export default function TimelinePage() {
         ])}
       />
 
-      <PageHeading>
-        <PageHeadingTagline>Timeline</PageHeadingTagline>
-        <PageHeadingTitle>A life in milestones.</PageHeadingTitle>
-      </PageHeading>
+      <h1>Timeline</h1>
+      <p>
+        <Link href="/">Hasan Mavlonov</Link>, year by year.
+      </p>
 
-      <div className="h-4" />
-      <div className="screen-line-top h-3" />
-
-      <TimescaleIntroScroll>
-        <Timeline orientation="horizontal" className="hidden md:flex" />
-      </TimescaleIntroScroll>
-
-      <Timeline orientation="vertical" className="px-4 md:hidden" />
-
-      <div className="screen-line-top h-4" />
+      {milestones.map((milestone) => (
+        <Fragment key={milestone.year}>
+          <h2>{milestone.year}</h2>
+          <ul>
+            {(milestone.content ?? "").split(/\n{2,}/).map((entry) => (
+              <li key={entry}>
+                <Markdown>{entry}</Markdown>
+              </li>
+            ))}
+          </ul>
+        </Fragment>
+      ))}
     </>
   )
 }
