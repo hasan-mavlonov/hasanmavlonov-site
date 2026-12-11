@@ -1,4 +1,3 @@
-import { Fragment } from "react"
 import type { Metadata } from "next"
 import Link from "next/link"
 
@@ -51,23 +50,34 @@ export default function TimelinePage() {
         ])}
       />
 
-      <h1>Timeline</h1>
-      <p>
-        <Link href="/">Hasan Mavlonov</Link>, year by year.
-      </p>
+      <header className="plain-header">
+        <div>
+          <h1>Timeline</h1>
+          <p className="plain-role">
+            <Link href="/">Hasan Mavlonov</Link>, year by year
+          </p>
+        </div>
+      </header>
 
       {milestones.map((milestone) => (
-        <Fragment key={milestone.year}>
+        <section
+          key={milestone.year}
+          className="plain-section plain-section-year"
+        >
           <h2>{milestone.year}</h2>
-          <ul>
+          <ul className="plain-rows">
             {(milestone.content ?? "").split(/\n{2,}/).map((entry) => (
-              <li key={entry}>
+              <li key={entry} className="plain-row-sub plain-entry">
                 <Markdown>{entry}</Markdown>
               </li>
             ))}
           </ul>
-        </Fragment>
+        </section>
       ))}
+
+      <footer className="plain-footer">
+        <Link href="/">Back to the home page</Link>
+      </footer>
     </>
   )
 }

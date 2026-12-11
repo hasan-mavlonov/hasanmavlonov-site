@@ -16,7 +16,7 @@ export const USER: User = {
   address: "Shanghai, China",
   emailB64: "aG1hdmxhbm92NzlAZ21haWwuY29t", // base64 encoded
   website: "https://hasanmavlonov.com",
-  jobTitle: "Co-founder & CTO, Defex Robotics",
+  jobTitle: "Co-founder & CTO, Defex Robotics (YC W27)",
   jobs: [
     {
       title: "Co-founder & CTO",
@@ -42,6 +42,7 @@ He is studying for a B.Sc. in Artificial Intelligence at East China University o
 `,
   avatar: "/monogram.svg",
   photo: "/hasan-mavlonov-portrait.jpg",
+  photoThumb: "/hasan-mavlonov-portrait-288.jpg",
   ogImage: getOgImageUrl("home"),
   keywords: [
     "hasan mavlonov",
