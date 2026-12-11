@@ -15,4 +15,14 @@ export const PROJECTS: Project[] = [
     icon: <BrainIcon />,
     isExpanded: true,
   },
+  {
+    id: "edux",
+    title: "EduX",
+    period: {
+      start: "08.2026",
+      end: "11.2026",
+    },
+    skills: ["Contract", "AI", "Education"],
+    description: `Built an AI question-generation pipeline under contract for EduX, an education platform with close to 70,000 students. Questions adapt to each student's progress, and an independent verification step re-solves every AI-generated math problem before it enters the training data.`,
+  },
 ]

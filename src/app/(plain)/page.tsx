@@ -75,7 +75,7 @@ export default function HomePage() {
         )}
       </Section>
 
-      <Section title="Research">
+      <Section title="Projects">
         {PROJECTS.map((project) => (
           <Row
             key={project.id}
@@ -94,7 +94,7 @@ export default function HomePage() {
             title={[item.degree, item.fieldOfStudy].filter(Boolean).join(" ")}
             year={item.period && formatYearRange(item.period)}
           >
-            {item.school}
+            {[item.school, item.note].filter(Boolean).join(" · ")}
           </Row>
         ))}
       </Section>

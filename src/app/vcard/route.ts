@@ -13,11 +13,9 @@ export const dynamicParams = false
 export async function GET() {
   const card = new VCard()
 
-  card
-    .addName(USER.lastName, USER.firstName)
-    .addAddress(USER.address)
-    .addEmail(decodeEmail(USER.emailB64))
-    .addURL(USER.website)
+  card.addName(USER.lastName, USER.firstName)
+  if (USER.address) card.addAddress(USER.address)
+  card.addEmail(decodeEmail(USER.emailB64)).addURL(USER.website)
 
   for (const experience of EXPERIENCES) {
     if (experience.emailB64) {

@@ -7,8 +7,10 @@ export const EDUCATION: Education[] = [
     degree: "B.Sc.",
     fieldOfStudy: "Artificial Intelligence",
     period: {
-      start: "2025",
+      start: "09.2025",
+      end: "11.2026",
     },
+    note: "Left in November 2026 to build Defex Robotics full time",
   },
   {
     id: "cambridge",
@@ -19,5 +21,15 @@ export const EDUCATION: Education[] = [
       end: "12.2025",
     },
     description: `- Built an EfficientNetB0-based CNN for binary classification of breast cancer histopathology images (BreaKHis 400x), achieving robust feature extraction on high-resolution medical data.`,
+  },
+  {
+    id: "newuu",
+    school: "New Uzbekistan University",
+    fieldOfStudy: "Software Engineering",
+    period: {
+      start: "2024",
+      end: "05.2025",
+    },
+    note: "Completed the first year",
   },
 ]

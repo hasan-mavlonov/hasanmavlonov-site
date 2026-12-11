@@ -22,13 +22,17 @@ export function Contact() {
 
       <PanelContent className="space-y-4">
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-muted-foreground">
-          <span>{USER.address}</span>
+          {USER.address && (
+            <>
+              <span>{USER.address}</span>
 
-          <Separator
-            className="data-vertical:h-4 data-vertical:self-center"
-            orientation="vertical"
-            aria-hidden
-          />
+              <Separator
+                className="data-vertical:h-4 data-vertical:self-center"
+                orientation="vertical"
+                aria-hidden
+              />
+            </>
+          )}
 
           <ContactEmail emailB64={USER.emailB64} />
         </div>
