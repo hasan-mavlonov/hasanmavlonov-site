@@ -48,11 +48,11 @@ export const EXPERIENCES: Experience[] = [
         title: "Co-founder & CTO",
         employmentPeriod: {
           start: "01.2026",
+          end: "11.2026",
         },
         icon: <BrainCircuitIcon />,
-        description: `Building StableMind, the persistence layer that gives an agent a measurable Big Five identity it keeps across sessions, models and restarts. Working with CNRS in France on a benchmark for whether that identity actually holds.`,
+        description: `Built StableMind, the persistence layer that gives an agent a measurable Big Five identity it keeps across sessions, models and restarts. Worked with CNRS in France on a benchmark for whether that identity actually holds.`,
         skills: ["AI agents", "Personality modelling", "Infrastructure"],
-        isExpanded: true,
       },
     ],
     affiliations: [
@@ -72,7 +72,7 @@ export const EXPERIENCES: Experience[] = [
         height: 55,
       },
     ],
-    isCurrentEmployer: true,
+    isCurrentEmployer: false,
   },
   {
     id: "elev8",

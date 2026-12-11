@@ -12,8 +12,8 @@ export type User = {
   bio: string
   /** Short phrases rotated in UI (e.g., homepage flip effect) */
   flipSentences: string[]
-  /** General location for display */
-  address: string
+  /** General location for display. Omit to show no city anywhere. */
+  address?: string
   /** E.164 format, base64 encoded. Omit to hide the phone row. */
   phoneNumberB64?: string
   /** base64 encoded (https://t.io.vn/base64-string-converter) */
