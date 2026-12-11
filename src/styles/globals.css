@@ -4,6 +4,7 @@
 
 @import "./typeset.css";
 @import "./scroll-fade-effect.css";
+@import "./plain.css";
 
 @plugin "@tailwindcss/typography";
 

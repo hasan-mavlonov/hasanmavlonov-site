@@ -2,6 +2,7 @@ import {
   formatCompactNumber,
   formatDuration,
   formatNumber,
+  formatYearRange,
 } from "@/utils/format"
 import { describe, expect, it } from "vitest"
 
@@ -65,5 +66,25 @@ describe("formatDuration", () => {
 
   it("handles zero", () => {
     expect(formatDuration(0)).toBe("0s")
+  })
+})
+
+describe("formatYearRange", () => {
+  it("spans the start and end years", () => {
+    expect(formatYearRange({ start: "10.2025", end: "01.2026" })).toBe(
+      "2025–2026"
+    )
+  })
+
+  it("collapses a period inside one year", () => {
+    expect(formatYearRange({ start: "11.2025", end: "12.2025" })).toBe("2025")
+  })
+
+  it("marks a period without an end as ongoing", () => {
+    expect(formatYearRange({ start: "03.2026" })).toBe("2026–present")
+  })
+
+  it("accepts a bare year", () => {
+    expect(formatYearRange({ start: "2025" })).toBe("2025–present")
   })
 })

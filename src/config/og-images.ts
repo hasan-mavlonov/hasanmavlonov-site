@@ -6,7 +6,7 @@
 export const PAGE_OG_IMAGES = {
   home: {
     title: "Hasan Mavlonov",
-    description: "CTO & Co-founder, MindForm AI",
+    description: "Co-founder & CTO, Defex Robotics (YC W27)",
   },
   blog: {
     title: "Blog",
@@ -14,7 +14,7 @@ export const PAGE_OG_IMAGES = {
   },
   timeline: {
     title: "Timeline",
-    description: "A life in milestones.",
+    description: "Milestones, year by year.",
   },
   insights: {
     title: "Insights",
