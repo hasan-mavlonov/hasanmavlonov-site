@@ -6,8 +6,10 @@ export const PROJECTS: Project[] = [
   {
     id: "stablemind",
     title: "StableMind",
+    // A published preprint, so it carries its publication year, not a range.
     period: {
-      start: "01.2026",
+      start: "2026",
+      end: "2026",
     },
     link: "https://huggingface.co/spaces/hasanmavlonov/stablemind",
     skills: ["MindForm AI", "AI agents", "Research"],
