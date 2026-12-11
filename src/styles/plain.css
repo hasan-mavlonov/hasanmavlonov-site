@@ -1,139 +1,319 @@
 /*
- * The plain pages: one narrow column of text in the system sans-serif, with
- * browser-default link colours. Scoped to `.plain` so the Tailwind preflight
- * reset stays in force everywhere else.
+ * The plain pages: one quiet column of text. Hierarchy comes from type, colour
+ * and spacing alone, with no cards, borders or icons. Scoped to `.plain` so
+ * the Tailwind preflight reset stays in force everywhere else.
  */
 .plain {
-  /* The text column is 37.15em; the padding sits outside it. */
-  max-width: 39.15em;
+  --plain-bg: #fbfbf9;
+  --plain-fg: #1a1a18;
+  --plain-body: #3f3f3a;
+  --plain-muted: #85857d;
+  --plain-faint: #e6e5df;
+  --plain-accent: #1a1a18;
+  --plain-gutter: 8.5rem;
+
+  position: relative;
+  max-width: 41rem;
   margin: 0 auto;
-  padding: 1.6em 1em 3em;
-  font-family: Helvetica, Arial, sans-serif;
-  font-size: 14px;
-  line-height: 1.5;
-  color: #000;
+  padding: clamp(3.5rem, 11vh, 7.5rem) 1.5rem 5rem;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--plain-body);
+  font-feature-settings: "ss01" 1;
+  -webkit-font-smoothing: antialiased;
 }
 
 .dark .plain {
-  color: #fff;
+  --plain-bg: #0e0e0d;
+  --plain-fg: #f2f2ee;
+  --plain-body: #b9b9b2;
+  --plain-muted: #74746d;
+  --plain-faint: #262624;
+  --plain-accent: #f2f2ee;
+}
+
+body:has(.plain) {
+  background: #fbfbf9;
+}
+
+html.dark body:has(.plain) {
+  background: #0e0e0d;
+}
+
+.plain ::selection {
+  background: var(--plain-fg);
+  color: var(--plain-bg);
+}
+
+/* Header */
+
+.plain-header {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.plain-portrait {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--plain-faint);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--plain-fg) 8%, transparent);
 }
 
 .plain h1 {
-  margin: 0 0 0.7em;
-  font-size: 1.4em;
-  font-weight: bold;
-}
-
-.plain h2 {
-  margin: 1.4em 0 0.35em;
-  font-size: 1em;
-  font-weight: bold;
-}
-
-.plain p {
-  margin: 0.7em 0;
-}
-
-.plain ul {
-  margin: 0.4em 0;
-  padding-left: 2.85em;
-  list-style: disc;
-}
-
-.plain li {
-  margin-bottom: 0.2em;
-}
-
-/* Markdown wraps its output in a paragraph, which a list item reads inline. */
-.plain li p {
-  display: inline;
   margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 2.35rem;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--plain-fg);
 }
 
-.plain strong {
-  font-weight: bold;
+.plain-role {
+  margin: 0.35rem 0 0;
+  color: var(--plain-muted);
+}
+
+/* Prose */
+
+.plain-lede p {
+  margin: 0 0 1.1em;
+  text-wrap: pretty;
+}
+
+.plain-lede p:first-child {
+  font-size: 1.075em;
+  color: var(--plain-fg);
 }
 
 .plain a {
-  color: #00e;
-  text-decoration: underline;
+  color: var(--plain-fg);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in oklab, currentColor 28%, transparent);
+  transition: text-decoration-color 160ms ease;
 }
 
-.plain a:visited {
-  color: #551a8b;
-}
-
-.dark .plain a {
-  color: #8ab4f8;
-}
-
-.dark .plain a:visited {
-  color: #c58af9;
+.plain a:hover {
+  text-decoration-color: currentColor;
 }
 
 .plain a:focus-visible,
 .plain-theme-toggle:focus-visible {
-  outline: 2px solid #8ab4f8;
-  outline-offset: 2px;
+  outline: 2px solid var(--plain-fg);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-.plain-portrait {
-  float: right;
-  width: 9.3em;
-  height: 9.3em;
-  margin: 0 0 0.5em 1em;
-  object-fit: cover;
+/* Sections: label in a left gutter, entries as rows with the year on the right */
+
+.plain-section {
+  display: grid;
+  grid-template-columns: var(--plain-gutter) 1fr;
+  margin-top: 3.25rem;
 }
+
+.plain-section > h2 {
+  margin: 0;
+  padding-top: 0.05rem;
+  font-size: 0.8125rem;
+  font-weight: 450;
+  color: var(--plain-muted);
+}
+
+.plain-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plain-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 1.5rem;
+}
+
+.plain-row-title {
+  color: var(--plain-fg);
+  font-weight: 500;
+}
+
+.plain-row-year {
+  color: var(--plain-muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding-top: 0.1rem;
+}
+
+.plain-row-sub {
+  grid-column: 1 / -1;
+  color: var(--plain-muted);
+  text-wrap: pretty;
+}
+
+.plain-row-sub p {
+  display: inline;
+  margin: 0;
+}
+
+.plain-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plain-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 4.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--plain-faint);
+  font-size: 0.8125rem;
+  color: var(--plain-muted);
+}
+
+.plain-footer a {
+  color: var(--plain-muted);
+}
+
+/* Theme toggle: a half-filled disc, quiet until hovered */
 
 .plain-theme-toggle {
   position: fixed;
-  top: 14px;
-  right: 14px;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 10;
   display: grid;
-  width: 28px;
-  height: 28px;
+  width: 2rem;
+  height: 2rem;
   place-items: center;
   border-radius: 50%;
-  color: #000;
+  color: var(--plain-muted, #85857d);
   cursor: pointer;
+  transition:
+    color 160ms ease,
+    transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.dark .plain-theme-toggle {
-  color: #fff;
+.plain-theme-toggle:hover {
+  color: currentColor;
+  transform: rotate(180deg);
 }
 
 .plain-theme-toggle::before {
   content: "";
-  width: 14px;
-  height: 14px;
+  width: 0.85rem;
+  height: 0.85rem;
   border: 1.5px solid currentColor;
   border-radius: 50%;
   background: linear-gradient(90deg, currentColor 50%, transparent 50%);
 }
 
-@media (max-width: 600px) {
-  .plain {
-    font-size: 14.5px;
-    line-height: 1.45;
+html.dark .plain-theme-toggle {
+  color: #74746d;
+}
+
+html.dark .plain-theme-toggle:hover {
+  color: #f2f2ee;
+}
+
+html:not(.dark) .plain-theme-toggle:hover {
+  color: #1a1a18;
+}
+
+/* Entrance: each block rises in, one after another */
+
+@media (prefers-reduced-motion: no-preference) {
+  .plain > * {
+    animation: plain-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
-  .plain ul {
-    padding-left: 1.2em;
+  .plain > :nth-child(2) {
+    animation-delay: 60ms;
+  }
+
+  .plain > :nth-child(3) {
+    animation-delay: 120ms;
+  }
+
+  .plain > :nth-child(4) {
+    animation-delay: 180ms;
+  }
+
+  .plain > :nth-child(5) {
+    animation-delay: 240ms;
+  }
+
+  .plain > :nth-child(6) {
+    animation-delay: 300ms;
+  }
+
+  .plain > :nth-child(n + 7) {
+    animation-delay: 360ms;
+  }
+}
+
+@keyframes plain-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (max-width: 640px) {
+  .plain {
+    font-size: 15.5px;
+    padding-inline: 1.25rem;
   }
 
   .plain h1 {
-    margin-top: 0.2em;
+    font-size: 2rem;
   }
 
   .plain-portrait {
-    width: 6em;
-    height: 6em;
-    margin: 30px 0 0.3em 0.8em;
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+
+  .plain-section {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    margin-top: 2.75rem;
   }
 
   .plain-theme-toggle {
     position: absolute;
-    top: 6px;
-    right: 6px;
+    top: 0.75rem;
+    right: 0.75rem;
   }
+}
+
+/* On the timeline the year is the landmark, so it takes the display face. */
+.plain-section-year > h2 {
+  margin-top: -0.4rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--plain-fg);
+}
+
+/* Timeline entries read as prose, not as muted captions. */
+.plain .plain-entry {
+  color: var(--plain-body);
 }

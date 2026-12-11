@@ -1,4 +1,4 @@
-import { Caveat, IBM_Plex_Serif } from "next/font/google"
+import { Caveat, IBM_Plex_Serif, Instrument_Serif } from "next/font/google"
 import { GeistMono } from "geist/font/mono"
 import { GeistSans } from "geist/font/sans"
 
@@ -11,6 +11,15 @@ const fontSerif = IBM_Plex_Serif({
   weight: ["400"],
   display: "swap",
   variable: "--font-serif",
+})
+
+// Display face for the name on the plain pages; body text stays in Geist.
+const fontDisplay = Instrument_Serif({
+  weight: ["400"],
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-display",
 })
 
 const fontHandwritten = Caveat({
@@ -46,6 +55,7 @@ export const fontVariables = cn(
   fontMono.variable,
   fontSerif.variable,
   fontHandwritten.variable,
+  fontDisplay.variable,
   "[--font-sans:var(--font-geist-sans)]",
   "[--font-mono:var(--font-geist-mono)]"
 )

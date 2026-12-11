@@ -36,6 +36,8 @@ export type User = {
   avatar: string
   /** Portrait for the header disc. Omit to fall back to the initials. */
   photo?: string
+  /** Small copy of `photo` for places that draw it at thumbnail size. */
+  photoThumb?: string
   /** Open Graph image URL for social sharing */
   ogImage: string
   /** Audio URL for name pronunciation. Omit to hide the play button. */

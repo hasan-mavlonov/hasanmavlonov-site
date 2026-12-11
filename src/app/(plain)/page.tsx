@@ -1,4 +1,3 @@
-import { Fragment } from "react"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { formatYearRange } from "@/utils/format"
@@ -30,91 +29,148 @@ export default function HomePage() {
     <>
       <JsonLdScript data={getProfilePageJsonLd()} />
 
-      {USER.photo && (
-        // A static export has no image optimizer, and the portrait is already
-        // served at its final size.
-        <img
-          className="plain-portrait"
-          src={USER.photo}
-          alt={USER.displayName}
-          width={240}
-          height={240}
-          decoding="async"
-        />
-      )}
+      <header className="plain-header">
+        {(USER.photoThumb ?? USER.photo) && (
+          // A static export has no image optimizer; the thumbnail is already
+          // served at twice its drawn size.
+          <img
+            className="plain-portrait"
+            src={USER.photoThumb ?? USER.photo}
+            alt={USER.displayName}
+            width={144}
+            height={144}
+            decoding="async"
+          />
+        )}
+        <div>
+          <h1>{USER.displayName}</h1>
+          <p className="plain-role">{USER.jobTitle}</p>
+        </div>
+      </header>
 
-      <h1>{USER.displayName}</h1>
-      <Markdown>{USER.about}</Markdown>
+      <div className="plain-lede">
+        <Markdown>{keepCompoundsTogether(USER.about)}</Markdown>
+      </div>
 
-      <h2>Positions</h2>
-      <ul>
+      <Section title="Work">
         {EXPERIENCES.flatMap((experience) =>
           experience.positions.map((position) => (
-            <li key={position.id}>
-              <strong>{position.title}</strong>,{" "}
-              <ExternalLink href={experience.companyWebsite}>
-                {experience.companyName}
-              </ExternalLink>{" "}
-              (
+            <Row
+              key={position.id}
+              title={
+                <ExternalLink href={experience.companyWebsite}>
+                  {experience.companyName}
+                </ExternalLink>
+              }
+              year={formatYearRange(position.employmentPeriod)}
+            >
               {[
-                position.employmentType?.toLowerCase(),
-                formatYearRange(position.employmentPeriod),
-              ]
-                .filter(Boolean)
-                .join(", ")}
-              ){getAffiliationSummary(experience)}
-            </li>
+                position.employmentType
+                  ? `${position.title} (${position.employmentType.toLowerCase()})`
+                  : position.title,
+                ...getAffiliationLines(experience),
+              ].join(" · ")}
+            </Row>
           ))
         )}
-      </ul>
+      </Section>
 
-      <h2>Research</h2>
-      <ul>
+      <Section title="Research">
         {PROJECTS.map((project) => (
-          <li key={project.id}>
-            <strong>{project.title}</strong> ({formatYearRange(project.period)}
-            ). <Markdown>{project.description}</Markdown>
-          </li>
+          <Row
+            key={project.id}
+            title={project.title}
+            year={formatYearRange(project.period)}
+          >
+            <Markdown>{project.description}</Markdown>
+          </Row>
         ))}
-      </ul>
+      </Section>
 
-      <h2>Education</h2>
-      <ul>
+      <Section title="Education">
         {EDUCATION.map((item) => (
-          <li key={item.id}>
-            <strong>
-              {[item.degree, item.fieldOfStudy].filter(Boolean).join(" ")}
-            </strong>
-            , {item.school}
-            {item.period && ` (${formatYearRange(item.period)})`}
-          </li>
+          <Row
+            key={item.id}
+            title={[item.degree, item.fieldOfStudy].filter(Boolean).join(" ")}
+            year={item.period && formatYearRange(item.period)}
+          >
+            {item.school}
+          </Row>
         ))}
-      </ul>
+      </Section>
 
-      <h2>Recognition</h2>
-      <ul>
+      <Section title="Recognition">
         {awards.map((award) => (
-          <li key={award.id}>
-            <strong>{award.prize}</strong>, {award.title} (
-            {award.date.slice(0, 4)})
-          </li>
+          <Row key={award.id} title={award.title} year={award.date.slice(0, 4)}>
+            {award.prize}
+          </Row>
         ))}
-      </ul>
-      <p>
-        More in the <Link href="/timeline">timeline</Link>.
-      </p>
+      </Section>
 
-      <h2>Profiles</h2>
-      <p>
-        <EmailLink emailB64={USER.emailB64}>Email</EmailLink>
-        {SOCIAL_LINKS.map((link) => (
-          <Fragment key={link.name}>
-            {" · "}
-            <ExternalLink href={link.href}>{link.title}</ExternalLink>
-          </Fragment>
-        ))}
-      </p>
+      <Section title="Elsewhere">
+        <li>
+          <ul className="plain-links">
+            <li>
+              <EmailLink emailB64={USER.emailB64}>Email</EmailLink>
+            </li>
+            {SOCIAL_LINKS.map((link) => (
+              <li key={link.name}>
+                <ExternalLink href={link.href}>{link.title}</ExternalLink>
+              </li>
+            ))}
+          </ul>
+        </li>
+      </Section>
+
+      <footer className="plain-footer">
+        <span>
+          © {new Date().getFullYear()} {USER.displayName}
+        </span>
+        <Link href="/timeline">Timeline, year by year</Link>
+      </footer>
     </>
+  )
+}
+
+/**
+ * Swaps the hyphen in "co-founder" for a non-breaking one, so a line never
+ * ends on "co-". Display only: the data, and the Markdown served to crawlers,
+ * keep the plain hyphen so the word stays searchable.
+ */
+function keepCompoundsTogether(text: string): string {
+  return text.replace(/\b(co)-(founder|founded)/gi, "$1\u2011$2")
+}
+
+function Section({
+  title,
+  children,
+}: {
+  title: string
+  children: React.ReactNode
+}) {
+  return (
+    <section className="plain-section">
+      <h2>{title}</h2>
+      <ul className="plain-rows">{children}</ul>
+    </section>
+  )
+}
+
+function Row({
+  title,
+  year,
+  children,
+}: {
+  title: React.ReactNode
+  year?: string
+  children?: React.ReactNode
+}) {
+  return (
+    <li className="plain-row">
+      <span className="plain-row-title">{title}</span>
+      <span className="plain-row-year">{year}</span>
+      {children && <div className="plain-row-sub">{children}</div>}
+    </li>
   )
 }
 
@@ -134,14 +190,12 @@ function ExternalLink({
   )
 }
 
-/** ", backed by Y Combinator · W27, in collaboration with CNRS" */
-function getAffiliationSummary(experience: Experience): string {
-  return (experience.affiliations ?? [])
-    .map(
-      (affiliation) =>
-        `, ${affiliation.relation.toLowerCase()} ${affiliation.caption ?? affiliation.name}`
-    )
-    .join("")
+/** ["Backed by Y Combinator (W27)"], ["Member of NVIDIA Inception Program", ...] */
+function getAffiliationLines(experience: Experience): string[] {
+  return (experience.affiliations ?? []).map(
+    (affiliation) =>
+      `${affiliation.relation} ${affiliation.caption ?? affiliation.name}`
+  )
 }
 
 function getProfilePageJsonLd(): WithContext<ProfilePage> {
