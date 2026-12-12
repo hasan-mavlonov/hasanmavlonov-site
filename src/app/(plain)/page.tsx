@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 import { formatYearRange } from "@/utils/format"
 import type { ProfilePage, WithContext } from "schema-dts"
 
@@ -8,13 +7,14 @@ import { JsonLdScript } from "@/lib/json-ld"
 import { absoluteUrl } from "@/lib/utils"
 import { Markdown } from "@/components/markdown"
 import { EmailLink } from "@/features/portfolio/components/plain/email-link"
-import { AWARDS } from "@/features/portfolio/data/awards"
 import { EDUCATION } from "@/features/portfolio/data/education"
 import { EXPERIENCES } from "@/features/portfolio/data/experiences"
+import { PRESS } from "@/features/portfolio/data/press"
 import { PROJECTS } from "@/features/portfolio/data/projects"
+import { RECOGNITION } from "@/features/portfolio/data/recognition"
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
 import { USER } from "@/features/portfolio/data/user"
-import type { Experience } from "@/features/portfolio/types/experiences"
+import { getPositions } from "@/features/portfolio/lib/positions"
 
 export const metadata: Metadata = {
   alternates: {
@@ -23,8 +23,6 @@ export const metadata: Metadata = {
 }
 
 export default function HomePage() {
-  const awards = [...AWARDS].sort((a, b) => b.date.localeCompare(a.date))
-
   return (
     <>
       <JsonLdScript data={getProfilePageJsonLd()} />
@@ -52,30 +50,24 @@ export default function HomePage() {
         <Markdown>{keepCompoundsTogether(USER.about)}</Markdown>
       </div>
 
-      <Section title="Work">
-        {EXPERIENCES.flatMap((experience) =>
-          experience.positions.map((position) => (
-            <Row
-              key={position.id}
-              title={
-                <ExternalLink href={experience.companyWebsite}>
-                  {experience.companyName}
+      <Section title="Positions">
+        {getPositions(EXPERIENCES, EDUCATION).map((position) => (
+          <Row
+            key={position.id}
+            title={
+              <>
+                {keepCompoundsTogether(position.role)},{" "}
+                <ExternalLink href={position.href}>
+                  {position.organization}
                 </ExternalLink>
-              }
-              year={formatYearRange(position.employmentPeriod)}
-            >
-              {[
-                position.employmentType
-                  ? `${position.title} (${position.employmentType.toLowerCase()})`
-                  : position.title,
-                ...getAffiliationLines(experience),
-              ].join(" · ")}
-            </Row>
-          ))
-        )}
+              </>
+            }
+            year={formatYearRange(position.period)}
+          />
+        ))}
       </Section>
 
-      <Section title="Projects">
+      <Section title="Selected work">
         {PROJECTS.map((project) => (
           <Row
             key={project.id}
@@ -87,22 +79,24 @@ export default function HomePage() {
         ))}
       </Section>
 
-      <Section title="Education">
-        {EDUCATION.map((item) => (
+      <Section title="Recognition">
+        {RECOGNITION.map((item) => (
           <Row
             key={item.id}
-            title={[item.degree, item.fieldOfStudy].filter(Boolean).join(" ")}
-            year={item.period && formatYearRange(item.period)}
-          >
-            {[item.school, item.note].filter(Boolean).join(" · ")}
-          </Row>
+            title={<ExternalLink href={item.href}>{item.title}</ExternalLink>}
+            year={formatYearRange({ start: item.date, end: item.date })}
+          />
         ))}
       </Section>
 
-      <Section title="Recognition">
-        {awards.map((award) => (
-          <Row key={award.id} title={award.title} year={award.date.slice(0, 4)}>
-            {award.prize}
+      <Section title="Press">
+        {PRESS.map((item) => (
+          <Row
+            key={item.id}
+            title={<ExternalLink href={item.href}>{item.title}</ExternalLink>}
+            year={formatYearRange({ start: item.date, end: item.date })}
+          >
+            {item.outlet}
           </Row>
         ))}
       </Section>
@@ -126,7 +120,6 @@ export default function HomePage() {
         <span>
           © {new Date().getFullYear()} {USER.displayName}
         </span>
-        <Link href="/timeline">Timeline, year by year</Link>
       </footer>
     </>
   )
@@ -187,14 +180,6 @@ function ExternalLink({
     <a href={href} target="_blank" rel="noopener noreferrer">
       {children}
     </a>
-  )
-}
-
-/** ["Backed by Y Combinator (W27)"], ["Member of NVIDIA Inception Program", ...] */
-function getAffiliationLines(experience: Experience): string[] {
-  return (experience.affiliations ?? []).map(
-    (affiliation) =>
-      `${affiliation.relation} ${affiliation.caption ?? affiliation.name}`
   )
 }
 

@@ -137,6 +137,11 @@ html.dark body:has(.plain) {
   list-style: none;
 }
 
+/* One-line lists, like Positions, read as a single block, not spaced cards. */
+.plain-rows:not(:has(.plain-row-sub)) {
+  gap: 0.6rem;
+}
+
 .plain-row {
   display: grid;
   grid-template-columns: 1fr auto;

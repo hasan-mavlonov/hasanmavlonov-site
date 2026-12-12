@@ -11,7 +11,6 @@ const content = `# ${SITE_INFO.name}
 - [Experience](${SITE_INFO.url}/experience.md): Highlights from my career and key roles I've taken on.
 - [Education](${SITE_INFO.url}/education.md): Where I studied, what I focused on, and what I built along the way.
 - [Projects](${SITE_INFO.url}/projects.md): Selected projects that show my skills and creativity.
-- [Awards](${SITE_INFO.url}/awards.md): My key awards and honors.
 - [Blog](${SITE_INFO.url}/blog.md): Every blog post, newest first, with publish dates.
 
 ## Blog

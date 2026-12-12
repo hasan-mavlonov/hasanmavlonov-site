@@ -13,17 +13,7 @@ export const EDUCATION: Education[] = [
     note: "Left in November 2026 to build Defex Robotics full time",
   },
   {
-    id: "cambridge",
-    school: "University of Cambridge",
-    fieldOfStudy: "Machine Learning and Neural Networks",
-    period: {
-      start: "11.2025",
-      end: "12.2025",
-    },
-    description: `- Built an EfficientNetB0-based CNN for binary classification of breast cancer histopathology images (BreaKHis 400x), achieving robust feature extraction on high-resolution medical data.`,
-  },
-  {
-    id: "newuu",
+    id: "new-uzbekistan-university",
     school: "New Uzbekistan University",
     fieldOfStudy: "Software Engineering",
     period: {
