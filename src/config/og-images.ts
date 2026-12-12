@@ -12,10 +12,6 @@ export const PAGE_OG_IMAGES = {
     title: "Blog",
     description: "Stories, milestones, and things I learn along the way.",
   },
-  timeline: {
-    title: "Timeline",
-    description: "Milestones, year by year.",
-  },
   insights: {
     title: "Insights",
     description:

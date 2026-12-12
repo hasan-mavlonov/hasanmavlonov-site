@@ -23,14 +23,12 @@ removed.
 
 Every section of the home page reads from `src/features/portfolio/data/`, so
 editing the site's content means editing those files, not the components:
-`user.ts`, `social-links.ts`, `tech-stack.tsx`, `experiences.tsx`,
-`education.ts`, `projects.tsx`, `awards.tsx`, `certifications.ts`,
-`intellectual-property.ts`, `timeline.ts`.
+`user.ts`, `social-links.ts`, `experiences.tsx` and `projects.tsx`.
 
-The home page and `/timeline` live in `src/app/(plain)/`: a single narrow
-column of text styled by `src/styles/plain.css`, with no header, navigation or
-decoration. Keep them that way; the older panel components under
-`src/features/portfolio/components/` are only used by `/insights` and `/blog`.
+The home page lives in `src/app/(plain)/`: a single narrow column of text
+styled by `src/styles/plain.css`, with no header, navigation or decoration.
+Investors read it, so keep it short: only claims that strengthen the case, no
+filler. Less content is better than weaker content.
 
 ## Content system
 

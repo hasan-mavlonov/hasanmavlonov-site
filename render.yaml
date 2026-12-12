@@ -46,6 +46,19 @@ services:
       - type: redirect
         source: /llms-full.txt
         destination: /llms.txt
+      # Removed pages: send old links home rather than to a 404.
+      - type: redirect
+        source: /timeline
+        destination: /
+      - type: redirect
+        source: /timeline/
+        destination: /
+      - type: redirect
+        source: /awards.md
+        destination: /llms.txt
+      - type: redirect
+        source: /education.md
+        destination: /llms.txt
     envVars:
       # Keep in sync with .nvmrc.
       - key: NODE_VERSION

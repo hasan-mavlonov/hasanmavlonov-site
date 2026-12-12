@@ -13,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }))
 
   // Trailing slashes match the canonical URLs `trailingSlash: true` produces.
-  const routes = ["", "/blog", "/insights", "/timeline"].map((route) => ({
+  const routes = ["", "/blog", "/insights"].map((route) => ({
     url: `${SITE_INFO.url}${route}/`,
     lastModified: new Date().toISOString(),
   }))

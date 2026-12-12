@@ -18,23 +18,6 @@ export const SOCIAL = {
     href: "https://x.com/HasanMavlonovX",
     sameAs: true,
   },
-  instagram: {
-    title: "Instagram",
-    handle: "@hasanmavlonov_",
-    href: "https://www.instagram.com/hasanmavlonov_/",
-    sameAs: true,
-  },
-  huggingface: {
-    title: "Hugging Face",
-    handle: "hasanmavlonov",
-    href: "https://huggingface.co/spaces/hasanmavlonov/stablemind",
-    sameAs: true,
-  },
-  leetcode: {
-    title: "LeetCode",
-    handle: "hasanmavlonov",
-    href: "https://leetcode.com/u/hasanmavlonov",
-  },
 } satisfies Record<string, SocialProfile>
 
 export type SocialName = keyof typeof SOCIAL
