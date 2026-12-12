@@ -13,7 +13,7 @@ export const PROJECTS: Project[] = [
     },
     link: "https://huggingface.co/spaces/hasanmavlonov/stablemind",
     skills: ["AI agents", "Research"],
-    description: `Persistent identity for AI agents. [Paper](https://doi.org/10.5281/zenodo.20593641) · [Demo](https://huggingface.co/spaces/hasanmavlonov/stablemind)`,
+    description: `Persistent identity for AI agents, tested on a benchmark developed with CNRS. [Paper](https://doi.org/10.5281/zenodo.20593641) · [Demo](https://huggingface.co/spaces/hasanmavlonov/stablemind)`,
     icon: <BrainIcon />,
     isExpanded: true,
   },

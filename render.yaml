@@ -56,9 +56,6 @@ services:
       - type: redirect
         source: /awards.md
         destination: /llms.txt
-      - type: redirect
-        source: /education.md
-        destination: /llms.txt
     envVars:
       # Keep in sync with .nvmrc.
       - key: NODE_VERSION

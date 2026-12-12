@@ -7,9 +7,13 @@ import { JsonLdScript } from "@/lib/json-ld"
 import { absoluteUrl } from "@/lib/utils"
 import { Markdown } from "@/components/markdown"
 import { EmailLink } from "@/features/portfolio/components/plain/email-link"
+import { EDUCATION } from "@/features/portfolio/data/education"
+import { EXPERIENCES } from "@/features/portfolio/data/experiences"
 import { PROJECTS } from "@/features/portfolio/data/projects"
+import { RECOGNITION } from "@/features/portfolio/data/recognition"
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
 import { USER } from "@/features/portfolio/data/user"
+import { getPositions } from "@/features/portfolio/lib/positions"
 
 export const metadata: Metadata = {
   alternates: {
@@ -45,6 +49,23 @@ export default function HomePage() {
         <Markdown>{keepCompoundsTogether(USER.about)}</Markdown>
       </div>
 
+      <Section title="Positions">
+        {getPositions(EXPERIENCES, EDUCATION).map((position) => (
+          <Row
+            key={position.id}
+            title={
+              <>
+                {keepCompoundsTogether(position.role)},{" "}
+                <ExternalLink href={position.href}>
+                  {position.organization}
+                </ExternalLink>
+              </>
+            }
+            year={formatYearRange(position.period)}
+          />
+        ))}
+      </Section>
+
       <Section title="Selected work">
         {PROJECTS.map((project) => (
           <Row
@@ -54,6 +75,16 @@ export default function HomePage() {
           >
             <Markdown>{project.description}</Markdown>
           </Row>
+        ))}
+      </Section>
+
+      <Section title="Recognition">
+        {RECOGNITION.map((item) => (
+          <Row
+            key={item.id}
+            title={<ExternalLink href={item.href}>{item.title}</ExternalLink>}
+            year={formatYearRange({ start: item.date, end: item.date })}
+          />
         ))}
       </Section>
 

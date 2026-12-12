@@ -1,4 +1,4 @@
-import { BotIcon, BrainCircuitIcon } from "lucide-react"
+import { BotIcon, BrainCircuitIcon, CodeXmlIcon } from "lucide-react"
 
 import type { Experience } from "@/features/portfolio/types/experiences"
 
@@ -51,10 +51,28 @@ export const EXPERIENCES: Experience[] = [
           end: "11.2026",
         },
         icon: <BrainCircuitIcon />,
-        description: `Wrote StableMind, a paper on giving AI agents an identity that persists.`,
+        description: `Wrote StableMind, a paper on giving AI agents an identity that persists, and worked with CNRS on a benchmark for whether that identity holds.`,
         skills: ["AI agents", "Research"],
       },
     ],
     isCurrentEmployer: false,
+  },
+  {
+    id: "elev8",
+    companyName: "Elev8",
+    positions: [
+      {
+        id: "elev8-ai-engineer-intern",
+        title: "AI Engineer",
+        employmentPeriod: {
+          start: "10.2025",
+          end: "01.2026",
+        },
+        employmentType: "Internship",
+        icon: <CodeXmlIcon />,
+        description: `Built the training and image-generation pipeline for Stable Diffusion XL models.`,
+        skills: ["Stable Diffusion XL", "Generative AI"],
+      },
+    ],
   },
 ]

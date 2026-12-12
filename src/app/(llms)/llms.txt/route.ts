@@ -9,6 +9,7 @@ const content = `# ${SITE_INFO.name}
 
 - [About](${SITE_INFO.url}/about.md): A quick intro to me, what I'm building, and how to connect.
 - [Experience](${SITE_INFO.url}/experience.md): Highlights from my career and key roles I've taken on.
+- [Education](${SITE_INFO.url}/education.md): Where I studied, what I focused on, and what I built along the way.
 - [Projects](${SITE_INFO.url}/projects.md): Selected projects that show my skills and creativity.
 - [Blog](${SITE_INFO.url}/blog.md): Every blog post, newest first, with publish dates.
 
