@@ -9,6 +9,7 @@ import { Markdown } from "@/components/markdown"
 import { EmailLink } from "@/features/portfolio/components/plain/email-link"
 import { EDUCATION } from "@/features/portfolio/data/education"
 import { EXPERIENCES } from "@/features/portfolio/data/experiences"
+import { PRESS } from "@/features/portfolio/data/press"
 import { PROJECTS } from "@/features/portfolio/data/projects"
 import { RECOGNITION } from "@/features/portfolio/data/recognition"
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
@@ -85,6 +86,18 @@ export default function HomePage() {
             title={<ExternalLink href={item.href}>{item.title}</ExternalLink>}
             year={formatYearRange({ start: item.date, end: item.date })}
           />
+        ))}
+      </Section>
+
+      <Section title="Press">
+        {PRESS.map((item) => (
+          <Row
+            key={item.id}
+            title={<ExternalLink href={item.href}>{item.title}</ExternalLink>}
+            year={formatYearRange({ start: item.date, end: item.date })}
+          >
+            {item.outlet}
+          </Row>
         ))}
       </Section>
 
