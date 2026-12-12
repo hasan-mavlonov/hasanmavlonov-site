@@ -12,11 +12,6 @@ export const PAGE_OG_IMAGES = {
     title: "Blog",
     description: "Stories, milestones, and things I learn along the way.",
   },
-  insights: {
-    title: "Insights",
-    description:
-      "The code is public, and so are the numbers. Visitors, sessions, and views, compared with the previous period.",
-  },
 } as const satisfies Record<string, { title: string; description: string }>
 
 export type PageOgImageId = keyof typeof PAGE_OG_IMAGES
