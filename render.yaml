@@ -54,6 +54,12 @@ services:
         source: /timeline/
         destination: /
       - type: redirect
+        source: /insights
+        destination: /
+      - type: redirect
+        source: /insights/
+        destination: /
+      - type: redirect
         source: /awards.md
         destination: /llms.txt
     envVars:
@@ -64,11 +70,3 @@ services:
       # llms.txt and Open Graph image URLs.
       - key: NEXT_PUBLIC_APP_URL
         value: https://hasanmavlonov.com
-      # Read at build time only. /insights is a snapshot taken on each deploy;
-      # without these three it shows its empty state.
-      - key: OPENPANEL_PROJECT_ID
-        sync: false
-      - key: OPENPANEL_CLIENT_ID
-        sync: false
-      - key: OPENPANEL_CLIENT_SECRET
-        sync: false

@@ -41,8 +41,9 @@ frontmatter, so a file's location is what makes it a blog post.
 - **Data layer**: `src/features/doc/data/documents.ts` (`getAllDocs`, `getDocBySlug`, `getDocsByCategory`)
 - **Blog UI**: `src/features/blog/` (rendering only, imports data from `features/doc`)
 
-The home page blog panel and `/blog` both handle the empty case, so the site
-works with no posts at all.
+The site works with no posts at all. While there are none, `/blog` is left out
+of `sitemap.xml` and `llms.txt` and marked `noindex`; the first post brings it
+back with no other change.
 
 ## Coding guidelines
 
