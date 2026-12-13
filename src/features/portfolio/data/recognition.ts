@@ -11,7 +11,9 @@ export const RECOGNITION: Recognition[] = [
   },
   {
     id: "neurips-iab-reviewer",
-    title: "Program committee and reviewer, IAB workshop at NeurIPS 2026",
+    // The page lists "Program Committee & Reviewers" together, so claim only
+    // the role it proves; the year sits in the date column, not the title.
+    title: "Reviewer, IAB workshop at NeurIPS",
     href: "https://iab-agents.github.io/committee/",
     date: "2026",
   },

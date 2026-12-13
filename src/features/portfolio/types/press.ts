@@ -1,14 +1,14 @@
 export type PressItem = {
   id: string
-  /** Publication or broadcaster, plus the language when it is not English. */
+  /** Publication, plus the language when it is not English. */
   outlet: string
-  /** The headline in English, or what the piece is when it has none. */
+  /** The headline in English. */
   title: string
   /**
-   * Public page for the piece. Omitted for print and broadcast pieces with no
-   * public copy online, which are listed as plain text.
+   * Public page for the piece. Required: a headline a reader cannot open
+   * reads as an unbacked claim, so a piece with no public copy is left out.
    */
-  href?: string
+  href: string
   /** "MM.YYYY" or "YYYY". */
   date: string
 }

@@ -1,20 +1,11 @@
 import type { PressItem } from "@/features/portfolio/types/press"
 
-/** Only pieces that name Hasan himself; newest first. */
+/**
+ * The strongest few pieces that name Hasan, each with a public link; newest
+ * first. Prefer an English edition where one exists. The full record is far
+ * longer: add a piece only if it is stronger than one already here.
+ */
 export const PRESS: PressItem[] = [
-  {
-    id: "yangi-ozbekiston",
-    outlet: "Yangi O‘zbekiston, national newspaper, by Hasan, in Uzbek",
-    title: "We will show the world what Uzbek youth are capable of",
-    date: "12.2026",
-  },
-  {
-    id: "pravda-vostoka",
-    outlet: "Pravda Vostoka, national newspaper, in Russian",
-    title: "From idea to the global market",
-    href: "https://yuz.uz/ru/news/ot-idei---k-mirovomu-rnku-otechestvenne-startap-vxodyat--na-mejdunarodny-uroven",
-    date: "12.2026",
-  },
   {
     id: "daryo",
     outlet: "Daryo, in Uzbek",
@@ -28,12 +19,6 @@ export const PRESS: PressItem[] = [
     title:
       "The President recognized the startups of young Uzbeks accepted into Y Combinator",
     href: "https://effect.uz/en/news/prezident-y-combinatorga-qabul-qilingan-ozbekistonlik-yoslarning-startaplarini-etirof-etdi",
-    date: "12.2026",
-  },
-  {
-    id: "ozbekiston-24",
-    outlet: "O‘zbekiston 24, national television, in Uzbek",
-    title: "Interview on Axborot 24, the national evening news",
     date: "12.2026",
   },
   {

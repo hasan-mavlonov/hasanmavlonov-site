@@ -50,6 +50,20 @@ export default function HomePage() {
         <Markdown>{keepCompoundsTogether(USER.about)}</Markdown>
       </div>
 
+      <Section title="Recognition">
+        {RECOGNITION.map((item) => (
+          <Row
+            key={item.id}
+            title={
+              <ExternalLink href={item.href}>
+                {keepCompoundsTogether(item.title)}
+              </ExternalLink>
+            }
+            year={formatMonthYear(item.date)}
+          />
+        ))}
+      </Section>
+
       <Section title="Press">
         {PRESS.map((item) => (
           <Row
@@ -63,20 +77,6 @@ export default function HomePage() {
           >
             {item.outlet}
           </Row>
-        ))}
-      </Section>
-
-      <Section title="Recognition">
-        {RECOGNITION.map((item) => (
-          <Row
-            key={item.id}
-            title={
-              <ExternalLink href={item.href}>
-                {keepCompoundsTogether(item.title)}
-              </ExternalLink>
-            }
-            year={formatMonthYear(item.date)}
-          />
         ))}
       </Section>
 

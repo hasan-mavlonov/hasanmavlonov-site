@@ -25,7 +25,9 @@ Every section of the home page reads from `src/features/portfolio/data/`, so
 editing the site's content means editing those files, not the components:
 `user.ts`, `social-links.ts`, `experiences.tsx`, `education.ts`, `projects.tsx`,
 `recognition.ts` and `press.ts`. Positions merges experiences and education
-(`src/features/portfolio/lib/positions.ts`).
+(`src/features/portfolio/lib/positions.ts`). Recognition and Press list only
+items with a public link, the most recognizable first: a headline a reader
+cannot open reads as an unbacked claim.
 
 The home page lives in `src/app/(plain)/`: a single narrow column of text
 styled by `src/styles/plain.css`, with no header, navigation or decoration.
