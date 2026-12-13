@@ -9,4 +9,10 @@ export const RECOGNITION: Recognition[] = [
     href: "https://president.uz/en/lists/view/9912",
     date: "12.2026",
   },
+  {
+    id: "neurips-iab-reviewer",
+    title: "Program committee and reviewer, IAB workshop at NeurIPS 2026",
+    href: "https://iab-agents.github.io/committee/",
+    date: "2026",
+  },
 ]

@@ -56,6 +56,34 @@ export function formatYearRange(period: {
   return start === end ? start : `${start}–${end}`
 }
 
+const MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+]
+
+/**
+ * A single date written as "MM.YYYY" or "YYYY", shown as "Dec 2026" or
+ * "2026". Used where several items share a year and the month is what tells
+ * them apart.
+ */
+export function formatMonthYear(date: string): string {
+  const [first, second] = date.split(".")
+  if (!second) return first
+
+  const month = MONTHS[Number(first) - 1]
+  return month ? `${month} ${second}` : second
+}
+
 function yearOf(date: string): string {
   return date.slice(-4)
 }

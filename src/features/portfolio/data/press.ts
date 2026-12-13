@@ -1,13 +1,18 @@
 import type { PressItem } from "@/features/portfolio/types/press"
 
-/** Only coverage that names Hasan or Defex Robotics; newest first. */
+/** Only pieces that name Hasan himself; newest first. */
 export const PRESS: PressItem[] = [
   {
-    id: "president-press-secretary",
-    outlet: "Press Secretary of the President of Uzbekistan, in Uzbek",
-    title:
-      "The President's speech names Defex Robotics and its founders, Hasan and Husan Mavlonov",
-    href: "https://t.me/Press_Secretary_Uz/8346",
+    id: "yangi-ozbekiston",
+    outlet: "Yangi O‘zbekiston, national newspaper, by Hasan, in Uzbek",
+    title: "We will show the world what Uzbek youth are capable of",
+    date: "12.2026",
+  },
+  {
+    id: "pravda-vostoka",
+    outlet: "Pravda Vostoka, national newspaper, in Russian",
+    title: "From idea to the global market",
+    href: "https://yuz.uz/ru/news/ot-idei---k-mirovomu-rnku-otechestvenne-startap-vxodyat--na-mejdunarodny-uroven",
     date: "12.2026",
   },
   {
@@ -18,11 +23,26 @@ export const PRESS: PressItem[] = [
     date: "12.2026",
   },
   {
-    id: "the-tech-interview",
-    outlet: "The Tech",
-    title: "Interview with the twin founders of Defex Robotics",
-    href: "https://the-tech.media/en/articles/otkazalis-ot-2-millionov-radi-y-combinator-kak-bratya-iz-uzbekistana-sozdayut-robotov-dlya-zavodov",
-    date: "11.2026",
+    id: "effect",
+    outlet: "Effect.uz",
+    title:
+      "The President recognized the startups of young Uzbeks accepted into Y Combinator",
+    href: "https://effect.uz/en/news/prezident-y-combinatorga-qabul-qilingan-ozbekistonlik-yoslarning-startaplarini-etirof-etdi",
+    date: "12.2026",
+  },
+  {
+    id: "ozbekiston-24",
+    outlet: "O‘zbekiston 24, national television, in Uzbek",
+    title: "Interview on Axborot 24, the national evening news",
+    date: "12.2026",
+  },
+  {
+    id: "uza",
+    outlet: "UzA, the national news agency, in Uzbek",
+    title:
+      "Four startups built by Uzbek youth accepted into Y Combinator for the first time",
+    href: "https://uza.uz/oz/posts/yoshlarimiz-yaratgan-4-ta-startap-ilk-bor-dunyoning-nufuzli-akseleratori-y-combinator-dasturiga-qabul-qilindi_950074",
+    date: "12.2026",
   },
   {
     id: "dealroom",

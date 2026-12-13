@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { formatYearRange } from "@/utils/format"
+import { formatMonthYear, formatYearRange } from "@/utils/format"
 import type { ProfilePage, WithContext } from "schema-dts"
 
 import { JSON_LD_ID } from "@/config/json-ld"
@@ -50,6 +50,36 @@ export default function HomePage() {
         <Markdown>{keepCompoundsTogether(USER.about)}</Markdown>
       </div>
 
+      <Section title="Press">
+        {PRESS.map((item) => (
+          <Row
+            key={item.id}
+            title={
+              <ExternalLink href={item.href}>
+                {keepCompoundsTogether(item.title)}
+              </ExternalLink>
+            }
+            year={formatMonthYear(item.date)}
+          >
+            {item.outlet}
+          </Row>
+        ))}
+      </Section>
+
+      <Section title="Recognition">
+        {RECOGNITION.map((item) => (
+          <Row
+            key={item.id}
+            title={
+              <ExternalLink href={item.href}>
+                {keepCompoundsTogether(item.title)}
+              </ExternalLink>
+            }
+            year={formatMonthYear(item.date)}
+          />
+        ))}
+      </Section>
+
       <Section title="Positions">
         {getPositions(EXPERIENCES, EDUCATION).map((position) => (
           <Row
@@ -79,28 +109,6 @@ export default function HomePage() {
         ))}
       </Section>
 
-      <Section title="Recognition">
-        {RECOGNITION.map((item) => (
-          <Row
-            key={item.id}
-            title={<ExternalLink href={item.href}>{item.title}</ExternalLink>}
-            year={formatYearRange({ start: item.date, end: item.date })}
-          />
-        ))}
-      </Section>
-
-      <Section title="Press">
-        {PRESS.map((item) => (
-          <Row
-            key={item.id}
-            title={<ExternalLink href={item.href}>{item.title}</ExternalLink>}
-            year={formatYearRange({ start: item.date, end: item.date })}
-          >
-            {item.outlet}
-          </Row>
-        ))}
-      </Section>
-
       <Section title="Elsewhere">
         <li>
           <ul className="plain-links">
@@ -126,12 +134,16 @@ export default function HomePage() {
 }
 
 /**
- * Swaps the hyphen in "co-founder" for a non-breaking one, so a line never
- * ends on "co-". Display only: the data, and the Markdown served to crawlers,
- * keep the plain hyphen so the word stays searchable.
+ * Keeps names that read wrong when split across lines on one line: the hyphen
+ * in "co-founder" becomes non-breaking, and so does the space in "Y
+ * Combinator", so a line never ends on "co-" or a lone "Y". Display only: the
+ * data, and the Markdown served to crawlers, keep plain characters so the
+ * words stay searchable.
  */
 function keepCompoundsTogether(text: string): string {
-  return text.replace(/\b(co)-(founder|founded)/gi, "$1\u2011$2")
+  return text
+    .replace(/\b(co)-(founder|founded)/gi, "$1\u2011$2")
+    .replace(/\bY Combinator\b/g, "Y\u00a0Combinator")
 }
 
 function Section({
