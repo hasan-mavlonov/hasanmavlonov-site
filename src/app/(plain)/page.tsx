@@ -10,11 +10,11 @@ import { EmailLink } from "@/features/portfolio/components/plain/email-link"
 import { EDUCATION } from "@/features/portfolio/data/education"
 import { EXPERIENCES } from "@/features/portfolio/data/experiences"
 import { PRESS } from "@/features/portfolio/data/press"
-import { PROJECTS } from "@/features/portfolio/data/projects"
 import { RECOGNITION } from "@/features/portfolio/data/recognition"
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
 import { USER } from "@/features/portfolio/data/user"
 import { getPositions } from "@/features/portfolio/lib/positions"
+import type { PressItem } from "@/features/portfolio/types/press"
 
 export const metadata: Metadata = {
   alternates: {
@@ -50,22 +50,6 @@ export default function HomePage() {
         <Markdown>{keepCompoundsTogether(USER.about)}</Markdown>
       </div>
 
-      <Section title="Press">
-        {PRESS.map((item) => (
-          <Row
-            key={item.id}
-            title={
-              <ExternalLink href={item.href}>
-                {keepCompoundsTogether(item.title)}
-              </ExternalLink>
-            }
-            year={formatMonthYear(item.date)}
-          >
-            {item.outlet}
-          </Row>
-        ))}
-      </Section>
-
       <Section title="Recognition">
         {RECOGNITION.map((item) => (
           <Row
@@ -78,6 +62,20 @@ export default function HomePage() {
             year={formatMonthYear(item.date)}
           />
         ))}
+      </Section>
+
+      <Section title="Press">
+        <li>
+          <ul className="plain-links">
+            {PRESS.map((item) => (
+              <li key={item.id}>
+                <ExternalLink href={item.href} title={describePress(item)}>
+                  {item.outlet}
+                </ExternalLink>
+              </li>
+            ))}
+          </ul>
+        </li>
       </Section>
 
       <Section title="Positions">
@@ -94,18 +92,6 @@ export default function HomePage() {
             }
             year={formatYearRange(position.period)}
           />
-        ))}
-      </Section>
-
-      <Section title="Selected work">
-        {PROJECTS.map((project) => (
-          <Row
-            key={project.id}
-            title={project.title}
-            year={formatYearRange(project.period)}
-          >
-            <Markdown>{project.description}</Markdown>
-          </Row>
         ))}
       </Section>
 
@@ -181,18 +167,31 @@ function Row({
 
 function ExternalLink({
   href,
+  title,
   children,
 }: {
   href?: string
+  title?: string
   children: React.ReactNode
 }) {
   if (!href) return children
 
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer">
+    <a href={href} title={title} target="_blank" rel="noopener noreferrer">
       {children}
     </a>
   )
+}
+
+/** Hover text for an outlet link: what the piece says, and when. */
+function describePress(item: PressItem): string {
+  return [
+    item.title,
+    item.language && `in ${item.language}`,
+    formatMonthYear(item.date),
+  ]
+    .filter(Boolean)
+    .join(" · ")
 }
 
 function getProfilePageJsonLd(): WithContext<ProfilePage> {
