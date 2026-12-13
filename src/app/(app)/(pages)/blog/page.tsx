@@ -20,9 +20,14 @@ const { title, description } = PAGE_OG_IMAGES.blog
 
 const ogImage = getOgImageUrl("blog")
 
+// Kept out of search results until the first post, so an empty index is never
+// what a search for the name turns up.
+const hasPosts = getBlogPosts().length > 0
+
 export const metadata: Metadata = {
   title,
   description,
+  robots: hasPosts ? undefined : { index: false, follow: true },
   alternates: {
     canonical: "/blog",
   },

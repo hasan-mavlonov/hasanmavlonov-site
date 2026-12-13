@@ -11,12 +11,18 @@ const content = `# ${SITE_INFO.name}
 - [Experience](${SITE_INFO.url}/experience.md): Highlights from my career and key roles I've taken on.
 - [Education](${SITE_INFO.url}/education.md): Where I studied, what I focused on, and what I built along the way.
 - [Projects](${SITE_INFO.url}/projects.md): Selected projects that show my skills and creativity.
-- [Blog](${SITE_INFO.url}/blog.md): Every blog post, newest first, with publish dates.
+${allPosts.length > 0 ? blogSection() : ""}`
+
+// Left out while there are no posts, for the same reason the sitemap leaves out
+// /blog: an empty blog reads as an abandoned one.
+function blogSection(): string {
+  return `- [Blog](${SITE_INFO.url}/blog.md): Every blog post, newest first, with publish dates.
 
 ## Blog
 
 ${allPosts.map((item) => `- [${item.metadata.title}](${SITE_INFO.url}/blog/${item.slug}.md): ${item.metadata.description}`).join("\n")}
 `
+}
 
 export const revalidate = false
 export const dynamic = "force-static"
