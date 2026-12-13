@@ -1,6 +1,7 @@
 import {
   formatCompactNumber,
   formatDuration,
+  formatMonthYear,
   formatNumber,
   formatYearRange,
 } from "@/utils/format"
@@ -86,5 +87,20 @@ describe("formatYearRange", () => {
 
   it("accepts a bare year", () => {
     expect(formatYearRange({ start: "2025" })).toBe("2025–present")
+  })
+})
+
+describe("formatMonthYear", () => {
+  it("names the month when there is one", () => {
+    expect(formatMonthYear("12.2026")).toBe("Dec 2026")
+    expect(formatMonthYear("01.2025")).toBe("Jan 2025")
+  })
+
+  it("keeps a bare year as it is", () => {
+    expect(formatMonthYear("2026")).toBe("2026")
+  })
+
+  it("falls back to the year for an impossible month", () => {
+    expect(formatMonthYear("13.2026")).toBe("2026")
   })
 })
