@@ -25,7 +25,7 @@ export const USER: User = {
   ],
   about: `At [Defex Robotics](https://defexrobotics.com), Hasan builds industrial robots that plug in connectors, test every connection and learn from each attempt. He started the company with his twin brother, [Husan Mavlonov](https://husanmavlonov.com), its CEO.
 
-He previously co-founded MindForm AI and wrote StableMind, a paper on giving AI agents an identity that persists. He left university to build Defex full time.
+Before Defex he co-founded MindForm AI, where he wrote six papers on personality in AI agents, among them [StableMind](https://doi.org/10.5281/zenodo.20593641), benchmarked with CNRS. He built the AI question generation behind EduX, an education platform with close to 70,000 students, and left East China University of Science and Technology to build Defex.
 `,
   avatar: "/monogram.svg",
   photo: "/hasan-mavlonov-portrait.jpg",

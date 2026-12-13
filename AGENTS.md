@@ -23,9 +23,13 @@ removed.
 
 Every section of the home page reads from `src/features/portfolio/data/`, so
 editing the site's content means editing those files, not the components:
-`user.ts`, `social-links.ts`, `experiences.tsx`, `education.ts`, `projects.tsx`,
-`recognition.ts` and `press.ts`. Positions merges experiences and education
-(`src/features/portfolio/lib/positions.ts`).
+`user.ts` (the two-paragraph intro carries the selected work), `social-links.ts`,
+`experiences.tsx`, `education.ts`, `recognition.ts` and `press.ts`. Positions
+merges experiences and education (`src/features/portfolio/lib/positions.ts`).
+`projects.tsx` feeds only `/projects.md`. Press is one row of outlet names, each
+linked to its piece with the headline on hover; like Recognition, it lists only
+items with a public link, most recognizable first. Every line should add a fact
+no other line on the page already states.
 
 The home page lives in `src/app/(plain)/`: a single narrow column of text
 styled by `src/styles/plain.css`, with no header, navigation or decoration.
